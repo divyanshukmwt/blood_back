@@ -18,7 +18,6 @@ const {timerChange} = require("../soketAllFunctions/timerChange");
 
 const { setIO } = require("./socketInstance");
 const { acceptOrDenayRequest } = require("../soketAllFunctions/acceptOrDenayRequest");
-const { otpValidation } = require("../soketAllFunctions/OtpValidation");
 
 const initSocket = (server) => {
   const io = new Server(server, {
@@ -169,13 +168,7 @@ const initSocket = (server) => {
       }
     });
 
-    socket.on("otp-sender", async (data)=>{
-      try{
-        await otpValidation(data);
-      } catch(err){
-        console.log(err);
-      }
-    });
+    // OTP socket handler removed
 
     socket.on("disconnect", () => {
       try {

@@ -50,8 +50,7 @@ module.exports.adminLogin = async( req, res ) => {
         delete admin._doc.phone;
         delete admin._doc.__v;
         delete admin._doc._id;
-        delete admin._doc.otpCode;
-        delete admin._doc.otpExpiry;
+        
         return res.status(200).json({admin, token})
     }
     catch(err){
@@ -86,8 +85,7 @@ module.exports.uploadProfilePic = async (req, res) => {
     delete Useradmin._doc.phone;
     delete Useradmin._doc.__v;
     delete Useradmin._doc._id;
-    delete Useradmin._doc.otpCode;
-    delete Useradmin._doc.otpExpiry;
+    
     return res.status(200).json({ Useradmin });
   } catch (err) {
     console.error(err);

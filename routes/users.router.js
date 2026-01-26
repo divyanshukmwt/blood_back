@@ -14,11 +14,10 @@ router.post(
 );
 router.post("/picture-upload",isLoggedInMiddleware, upload.single("profilepic"), UserAuthController.uploadProfilePic );
 router.get('/profile',isLoggedInMiddleware,UserAuthController.GetProfile);
-router.post("/otp-verify", UserAuthController.varifyOtp);
-router.post("/resendOtp", UserAuthController.reSendOtp);
 router.post("/alldets", isLoggedInMiddleware, UserAuthController.alldets);
 router.post("/forgetPass", UserAuthController.forgetPassword);
 router.post("/updatePassword", UserAuthController.updatePassword);
 router.post("/contactUs", isLoggedInMiddleware, UserAuthController.ContactUs)
+// Clerk sync removed
 
 module.exports = router;

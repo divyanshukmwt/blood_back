@@ -12,7 +12,6 @@ const MongoStore = require("connect-mongo");
 // Import Routes
 const adminRouter = require("./routes/admin.router");
 const usersRouter = require("./routes/users.router");
-const googleAuthenticatorRouter = require("./routes/googleAuthenticator.router");
 const donarRouter = require("./routes/donate.router");
 const pdfGenerator = require("./routes/pdfGenarator");
 
@@ -35,7 +34,9 @@ app.use(cookieParser());
 // CORS Setup for Development and Production
 const allowedOrigins = [
   "https://blood-hub-front.netlify.app",
+  "http://localhost:5174",
   "http://localhost:5173",
+  "http://127.0.0.1:5173",
 ];
 app.use(
   cors({
@@ -95,10 +96,7 @@ app.set("view engine", "ejs");
 app.use(process.env.ADMIN || "/admin", adminRouter);
 app.use(process.env.USER || "/users", usersRouter);
 app.use(process.env.DONAR || "/donar", donarRouter);
-app.use(
-  process.env.GOOGLE_AUTHENTICATOR || "/google-auth",
-  googleAuthenticatorRouter
-);
+// Google OAuth removed; Clerk will handle authentication.
 app.use("/pdf", pdfGenerator);
 
 // 404 Handler

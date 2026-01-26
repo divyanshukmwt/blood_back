@@ -1,5 +1,2 @@
-module.exports.OtpGenerator = () => {
-  return Math.trunc(
-    Math.random() * +process.env.Multiplier + +process.env.Adder
-  );
-};
+// OTP utility removed — stubbed out to avoid usage.
+module.exports = {};
